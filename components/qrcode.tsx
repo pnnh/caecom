@@ -1,7 +1,7 @@
-
 import {useState} from "react";
 
-import { css, html } from 'react-strict-dom';
+import {css, html} from 'react-strict-dom';
+import {textToQRCode} from "../utils/qrcode";
 
 const styles = css.create({
     qrCodeComponent: {
@@ -10,10 +10,12 @@ const styles = css.create({
     description: {
         fontSize: '1rem',
         color: '#4a4a4a',
-        margin: '1rem 0 1rem 0'
+        marginTop: '1rem',
+        marginBottom: '1rem'
     },
     textContainer: {
-        marginBottom: '1rem 0 1rem 0'
+        marginTop: '1rem',
+        marginBottom: '1rem'
     },
     textareaStyle: {
         width: 'calc(100% - 2rem)',
@@ -64,10 +66,10 @@ export function QRCodeComponent({lang}: { lang: string }) {
     const [error, setError] = useState('')
     return <html.div style={styles.qrCodeComponent}>
         <html.div style={styles.textContainer}>
-                <html.textarea style={styles.textareaStyle} value={text}
-                          onChange={(event: any) => setText(event.target.value)}
-                          maxLength={1024}
-                          placeholder={'请输入文本内容'}></html.textarea>
+            <html.textarea style={styles.textareaStyle} value={text}
+                           onChange={(event: any) => setText(event.target.value)}
+                           maxLength={1024}
+                           placeholder={'请输入文本内容'}></html.textarea>
         </html.div>
         <html.div style={styles.actionContainer}>
             <html.button style={styles.buttonStyle} onClick={() => {
